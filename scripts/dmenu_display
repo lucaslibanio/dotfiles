@@ -6,6 +6,12 @@ mapfile -t connected < <(xrandr | awk '/ connected/ {print $1}')
 internal=$(printf '%s\n' "${connected[@]}" | grep -E '^(eDP|LVDS|DSI)' | head -1)
 external=$(printf '%s\n' "${connected[@]}" | grep -vx "${internal:-NENHUM}" | head -1)
 
+# sem tela interna (PC de mesa): as opções daqui não se aplicam
+if [ -z "$internal" ]; then
+    notify-send "Monitores" "Sem tela de notebook. Para vários monitores, use o arandr." 2>/dev/null
+    exit 0
+fi
+
 if [ -z "$external" ]; then
     xrandr --output "$internal" --auto --primary
     notify-send "Monitores" "Nenhum monitor externo conectado" 2>/dev/null

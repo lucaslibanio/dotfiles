@@ -41,7 +41,6 @@ st-urlhandler open / copy	links on screen in st (Alt+L / Alt+Y)
 
 # Older scripts
 duplicate_terminal.sh	new st in the current directory (st has Ctrl+Shift+Enter now)
-arrumar_monitor.sh	HDMI left of the laptop (dmenu_display does this and more)
 screenshot.sh / screenshot_flameshot.sh	older screenshot variants (maim / flameshot)
 mesa_config.sh	Wacom tablet mapping (runs at login)
 walupdate.sh	old name of "tema"

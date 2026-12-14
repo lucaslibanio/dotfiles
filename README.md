@@ -86,7 +86,7 @@ comm -23 <(pacman -Qqe | sort) <(sed 's/#.*//; s/^\s*aur://' packages*.txt | tr 
 | `conserv_mode.sh` | | modo de conservação da bateria (IdeaPad) |
 | `camera_cell` | | celular como webcam (scrcpy) |
 | `download_music.sh` | | baixa álbuns com yt-dlp |
-| `mesa_config.sh` | | mapeia a mesa Wacom |
+| `mesa_config.sh` | | mapeia a mesa Wacom no monitor externo (ou no único monitor); roda no login |
 | `pomodoro` | | timer pomodoro no terminal |
 
 ## Dia a dia
