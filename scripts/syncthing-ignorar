@@ -1,0 +1,66 @@
+#!/bin/bash
+# Gera o .stignore das pastas sincronizadas pelo Syncthing: o modelo do
+# dotfiles (config/syncthing/stignore) + os repositórios git encontrados
+# dentro de cada pasta, que vão por push/pull e não pelo Syncthing.
+# Rode de novo depois de clonar ou criar um repositório numa pasta sincronizada.
+#
+# uso: syncthing-ignorar              todas as pastas configuradas no Syncthing
+#      syncthing-ignorar ~/Documents  só essa(s) pasta(s)
+#
+# Um .stignore que não foi gerado por este script vira .stignore.bak-<data>.
+set -euo pipefail
+
+MODELO="$HOME/.source/config/syncthing/stignore"
+CABECALHO="// Gerado por syncthing-ignorar"
+STAMP="$(date +%Y%m%d-%H%M%S)"
+
+[ -f "$MODELO" ] || { echo "Modelo não encontrado: $MODELO"; exit 1; }
+
+pastas=("$@")
+if (( ${#pastas[@]} == 0 )); then
+    command -v syncthing >/dev/null || { echo "O syncthing não está instalado."; exit 1; }
+    mapfile -t ids < <(syncthing cli config folders list 2>/dev/null) || true
+    (( ${#ids[@]} )) || { echo "Nenhuma pasta no Syncthing (ele está rodando?). Passe a pasta: syncthing-ignorar ~/Documents"; exit 1; }
+    for id in "${ids[@]}"; do
+        pastas+=("$(syncthing cli config folders "$id" path get)")
+    done
+fi
+
+# escapa os caracteres especiais dos padrões do Syncthing: \ * ? [ ] { }
+escapar() { sed 's/[][\\*?{}]/\\&/g'; }
+
+for pasta in "${pastas[@]}"; do
+    pasta="${pasta/#\~/$HOME}"
+    pasta="${pasta%/}"
+    if [ ! -d "$pasta" ]; then
+        echo "!! não existe: $pasta"
+        continue
+    fi
+    if [ -e "$pasta/.git" ]; then
+        echo "!! $pasta é um repositório git: não sincronize com o Syncthing (use push/pull)"
+        continue
+    fi
+
+    novo="$(mktemp)"
+    {
+        echo "$CABECALHO em $(date '+%F %R'). Não edite aqui: mude"
+        echo "// ~/.source/config/syncthing/stignore e rode syncthing-ignorar de novo."
+        echo
+        cat "$MODELO"
+        echo
+        echo "// repositórios git desta pasta (sincronizados por push/pull)"
+        find "$pasta" -mindepth 2 -name .git -prune -printf '%h\n' | sort |
+            while IFS= read -r repo; do
+                printf '/%s\n' "${repo#"$pasta"/}" | escapar
+            done
+    } > "$novo"
+
+    alvo="$pasta/.stignore"
+    if [ -f "$alvo" ] && [[ "$(head -1 "$alvo")" != "$CABECALHO"* ]]; then
+        mv "$alvo" "$alvo.bak-$STAMP"
+        echo "   backup  $alvo -> $alvo.bak-$STAMP"
+    fi
+    mv "$novo" "$alvo"
+    chmod 644 "$alvo"
+    echo "   ok      $alvo ($(grep -c '^/[^/]' "$alvo") repositórios ignorados)"
+done

@@ -6,3 +6,7 @@ yt-dlp id3v2
 
 # camera_cell (celular como webcam; o ffplay vem do ffmpeg)
 scrcpy android-tools ffmpeg v4l2loopback-dkms linux-headers
+
+# Dropbox: não é mais usado (os arquivos pessoais vão pelo Syncthing), mas fica
+# disponível. Sob o dwm ele não inicia sozinho: rode "dropbox" quando precisar.
+aur: dropbox

@@ -19,8 +19,8 @@ xcompmgr feh imagemagick arandr slop
 pipewire pipewire-pulse pipewire-alsa wireplumber libpulse pavucontrol playerctl
 dunst libnotify
 
-# rede
-networkmanager network-manager-applet nm-connection-editor
+# rede e sincronização dos arquivos pessoais entre as máquinas (Syncthing)
+networkmanager network-manager-applet nm-connection-editor syncthing
 
 # utilitários dos scripts
 xclip maim satty udisks2 cryptsetup clipmenu xdg-utils xdg-desktop-portal

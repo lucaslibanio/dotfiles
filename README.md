@@ -94,6 +94,7 @@ comm -23 <(pacman -Qqe | sort) <(sed 's/#.*//; s/^\s*aur://' packages*.txt | tr 
 | `config/calcurse/` | `conf` e `keys` da agenda (os compromissos não) | links em `~/.config/calcurse/` |
 | `config/latexmkrc` | latexmk com xelatex | link em `~/.latexmk` |
 | `config/xorg/00-keyboard.conf` | teclado ABNT2 no X, também para teclados ligados depois | cópia em `/etc/X11/xorg.conf.d/` |
+| `config/syncthing/stignore` | modelo de `.stignore` (node_modules, target, .venv, .cache, *.tmp, .git…) | lido pelo `syncthing-ignorar` |
 | `config/xorg/20-amdgpu.conf` | vídeo AMD com TearFree (sem "rasgos" na imagem) | cópia em `/etc/X11/xorg.conf.d/` |
 | `cheats/` | colas de atalhos (uma por programa, em inglês) | lidas pelo `cheats` |
 | `TUTORIAL.html` | atalhos e recursos de dmenu, st e slock | |
@@ -117,6 +118,46 @@ comm -23 <(pacman -Qqe | sort) <(sed 's/#.*//; s/^\s*aur://' packages*.txt | tr 
 | `download_music.sh` | | baixa álbuns com yt-dlp |
 | `mesa_config.sh` | | mapeia a mesa Wacom no monitor externo (ou no único monitor); roda no login |
 | `pomodoro` | | timer pomodoro no terminal |
+| `syncthing-ignorar` | | gera o `.stignore` das pastas do Syncthing (modelo + repositórios git de dentro) |
+
+## Arquivos pessoais: Syncthing
+
+Os arquivos pessoais vão de uma máquina para a outra pelo **Syncthing**, direto
+entre as duas (sem nuvem). O `install.sh` instala e ativa o serviço
+(`systemctl --user enable --now syncthing`); a interface fica em
+<http://127.0.0.1:8384>. O passo a passo do pareamento está no
+[INSTALAR_DESKTOP.md](INSTALAR_DESKTOP.md).
+
+**O que sincronizar:** uma pasta do Syncthing para cada item abaixo, com o mesmo
+*Folder ID* nas duas máquinas. Não a home inteira: ela tem caches, configs que
+este repositório já cuida, históricos e coisas de uma máquina só.
+
+| pasta | sincroniza? |
+|---|---|
+| `~/Documents` (faculdade, pesquisa, projetos, livros…) | **sim**, ID `documents` |
+| `~/Pictures`, `~/Music` | opcional (são pequenas) |
+| `~/Downloads`, `~/Videos` | não (grandes e temporárias) |
+| `~/.source`, `~/takeovers` e qualquer repositório git | **não**: vão por `git push` / `git pull` |
+| `~/Dropbox` | não: fica como está (o Dropbox está em `packages-extras.txt`, se precisar) |
+
+**Versionamento:** em cada pasta, *Editar → Versionamento de arquivos →*
+**Lixeira** (*Trash Can*), limpando depois de **30 dias**. O que for apagado ou
+sobrescrito pela outra máquina vai para `.stversions/` dentro da pasta e some
+sozinho depois de 30 dias.
+
+**Repositórios git ficam de fora.** Sincronizar um repositório pelo Syncthing
+mistura arquivos de dois estados do git e corrompe o `.git`. O
+`syncthing-ignorar` grava o `.stignore` de cada pasta com o modelo
+`config/syncthing/stignore` e o caminho de cada repositório git que encontrar
+dentro dela. O `.stignore` não é sincronizado: rode nas **duas** máquinas, ao
+configurar e sempre que clonar ou criar um repositório numa pasta sincronizada:
+
+```sh
+syncthing-ignorar              # todas as pastas do Syncthing
+syncthing-ignorar ~/Documents  # só essa
+```
+
+Se o repositório só existir numa das máquinas, clone na outra com `git clone`.
 
 ## Dia a dia
 

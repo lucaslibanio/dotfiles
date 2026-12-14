@@ -7,6 +7,7 @@
 #   tmux-sessionizer   no terminal
 #
 # Pastas listadas: as subpastas de cada item de BASES (edite à vontade).
+# As que não existirem são puladas (o ~/Dropbox, por exemplo, é opcional).
 BASES=("$HOME/Documents" "$HOME/Dropbox" "$HOME/.source" "$HOME")
 
 lista() {

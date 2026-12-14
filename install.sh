@@ -238,6 +238,20 @@ if command -v xdg-mime >/dev/null; then
     padrao org.neovim.nvim.desktop  text/plain
 fi
 
+# Syncthing: sincroniza Documents entre as máquinas (veja o README). Os
+# repositórios git ficam de fora (push/pull): o syncthing-ignorar gera o
+# .stignore de cada pasta.
+if command -v syncthing >/dev/null; then
+    if ! systemctl --user is-enabled --quiet syncthing.service 2>/dev/null; then
+        passo "Ativando o Syncthing (systemctl --user enable --now syncthing)"
+        systemctl --user enable --now syncthing.service ||
+            aviso "Não deu para ativar agora (sem sessão do usuário?). Rode depois: systemctl --user enable --now syncthing"
+    fi
+    echo "   Syncthing: http://127.0.0.1:8384  (pastas e pareamento: veja o README)"
+else
+    aviso "syncthing não instalado (está no packages.txt): rode ./install.sh sem --so-links"
+fi
+
 # sem bipe do alto-falante interno (precisa de root; não é link, é cópia)
 if (( compilar )) && ! cmp -s "$DOT/config/modprobe/nobeep.conf" /etc/modprobe.d/nobeep.conf; then
     passo "Desligando o bipe do sistema (/etc/modprobe.d/nobeep.conf)"

@@ -1,0 +1,34 @@
+// Modelo de .stignore do dotfiles (sintaxe do Syncthing: // é comentário).
+// Não é usado direto: o script syncthing-ignorar junta este modelo com a lista
+// de repositórios git de cada pasta e grava o .stignore dela.
+// (?d) = o Syncthing pode apagar o arquivo ignorado quando a pasta que o
+// contém for apagada na outra máquina (só para lixo que se gera de novo).
+
+// git: repositórios vão por push/pull (a lista deles fica no fim do arquivo)
+.git
+
+// dependências e saídas de build (se refazem com npm install, cargo build...)
+(?d)node_modules
+(?d)target
+(?d).venv
+(?d)venv
+(?d)__pycache__
+(?d)*.pyc
+(?d).ipynb_checkpoints
+(?d).gradle
+(?d).cache
+// build/ não entra por padrão: em alguns projetos ele é o resultado que você
+// quer guardar. Para ignorar, descomente:
+// (?d)build
+
+// temporários e lixo de sistema
+(?d)*.tmp
+(?d)*.swp
+(?d)*~
+(?d).~lock.*#
+(?d).DS_Store
+(?d)Thumbs.db
+(?d)desktop.ini
+
+// backups do próprio syncthing-ignorar
+.stignore.bak-*

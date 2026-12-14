@@ -14,7 +14,7 @@ aur: qimgv-git
 
 # utilitários
 calcurse galculator termdown sshfs qbittorrent flatpak gnome-boxes
-aur: localsend-bin rustdesk-bin netbird-bin ventoy-bin dropbox
+aur: localsend-bin rustdesk-bin netbird-bin ventoy-bin
 
 # comunicação e música
 discord spotify-launcher
