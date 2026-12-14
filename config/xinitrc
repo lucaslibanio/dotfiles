@@ -1,7 +1,9 @@
 #!/bin/sh
 # Inicialização do X (startx). Link: ~/.xinitrc -> ~/.source/config/xinitrc
 
+# shellcheck source=/dev/null
 [ -f /etc/xprofile ] && . /etc/xprofile
+# shellcheck source=/dev/null
 [ -f ~/.xprofile ] && . ~/.xprofile
 
 # scripts do dotfiles (controle.sh, dmenu_mount, ...) no PATH do dwm
@@ -27,7 +29,10 @@ fi
 [ -x ~/.fehbg ] && ~/.fehbg &
 
 GTK_THEME=Adwaita:dark nm-applet &
-GTK_THEME=Adwaita:dark cbatticon -i symbolic &
+# ícone da bateria só onde há bateria (o PC de mesa não tem)
+for bat in /sys/class/power_supply/BAT*; do
+    [ -d "$bat" ] && { GTK_THEME=Adwaita:dark cbatticon -i symbolic & break; }
+done
 xcompmgr &                                   # compositor: transparência do st
 dwmblocks &
 # histórico da área de transferência (Super+V). Só o Ctrl+C (não a seleção do
