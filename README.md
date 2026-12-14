@@ -31,6 +31,25 @@ Opções do `install.sh`:
 
 Nenhum arquivo é apagado: o que já existir no lugar de um link vira `<nome>.bak-<data>`.
 
+### O que fica fora do repositório
+
+O que é só de uma máquina ou é sensível fica em arquivos `*.local` na home, que
+o `.gitignore` nunca deixa versionar (assim como chaves, tokens e históricos):
+
+| arquivo | para quê |
+|---|---|
+| `~/.gitconfig.local` | nome, e-mail, credenciais do git. Na primeira vez o `install.sh` copia o `~/.gitconfig` antigo para cá; sem ele, cria um modelo para preencher |
+| `~/.profile.local`, `~/.bashrc.local` | variáveis e aliases só desta máquina, tokens |
+| `~/.config/mpv/local.conf` | `audio-device=` (o fone USB do notebook) |
+
+O `install.sh` também define os programas padrão do `xdg-open` (LibreWolf, pcmanfm,
+zathura, qimgv, mpv, nvim) com `xdg-mime`, em vez de versionar o `mimeapps.list`,
+que tem nomes que só existem numa máquina.
+
+O LXAppearance e o calcurse reescrevem as próprias configs e podem trocar o link
+por um arquivo comum. Depois de mudar o tema ou as teclas, copie o arquivo novo
+para `config/` e rode `./install.sh --so-links` de novo.
+
 ### Listas de pacotes
 
 | arquivo | quando entra |
@@ -66,6 +85,16 @@ comm -23 <(pacman -Qqe | sort) <(sed 's/#.*//; s/^\s*aur://' packages*.txt | tr 
 | `config/Xresources` | tema padrão (sem pywal) | link em `~/.Xresources` |
 | `config/tmux/tmux.conf` | tmux (prefixo Ctrl+a, splits \| e -, hjkl, mouse, copiar estilo vim) | link em `~/.config/tmux/tmux.conf` |
 | `config/zathura/zathurarc` | leitor de PDF (modo escuro, SyncTeX com o Neovim) | link em `~/.config/zathura/zathurarc` |
+| `nvim/` | Neovim *(submódulo, repositório `nvim`)* | link em `~/.config/nvim` |
+| `config/xprofile` | dunst e teclado ABNT2 no login | link em `~/.xprofile` |
+| `config/bash/` | `profile` (PATH, EDITOR, Quartus se existir), `bash_profile` (startx na TTY1), `bashrc` (aliases) | links em `~/.profile`, `~/.bash_profile`, `~/.bashrc` |
+| `config/git/gitconfig` | git comum às duas máquinas; inclui `~/.gitconfig.local` | link em `~/.gitconfig` |
+| `config/mpv/mpv.conf` | mpv; inclui `~/.config/mpv/local.conf` | link em `~/.config/mpv/mpv.conf` |
+| `config/gtk/` | tema GTK 3 e GTK 2 (do LXAppearance) | links em `~/.config/gtk-3.0/settings.ini`, `~/.gtkrc-2.0` |
+| `config/calcurse/` | `conf` e `keys` da agenda (os compromissos não) | links em `~/.config/calcurse/` |
+| `config/latexmkrc` | latexmk com xelatex | link em `~/.latexmk` |
+| `config/xorg/00-keyboard.conf` | teclado ABNT2 no X, também para teclados ligados depois | cópia em `/etc/X11/xorg.conf.d/` |
+| `config/xorg/20-amdgpu.conf` | vídeo AMD com TearFree (sem "rasgos" na imagem) | cópia em `/etc/X11/xorg.conf.d/` |
 | `cheats/` | colas de atalhos (uma por programa, em inglês) | lidas pelo `cheats` |
 | `TUTORIAL.html` | atalhos e recursos de dmenu, st e slock | |
 | `my-dwm/MUDANCAS.html` | atalhos do dwm | |
@@ -99,6 +128,14 @@ cd ~/.source/my-dwm
 git commit -am "..." && git push
 cd ~/.source
 git commit -am "Atualiza dwm" && git push   # registra a versão nova no dotfiles
+```
+
+O `git submodule update` deixa cada submódulo num commit solto (*detached HEAD*).
+Antes de commitar num deles (por exemplo no Neovim, depois do `:Lazy update`),
+volte para o branch:
+
+```sh
+cd ~/.source/nvim && git switch main
 ```
 
 Para trazer as atualizações em outro computador:

@@ -1,0 +1,16 @@
+# ~/.bashrc: shell interativo (terminais). Link: ~/.bashrc -> ~/.source/config/bash/bashrc
+# As variáveis (PATH, EDITOR...) ficam no ~/.profile.
+
+# If not running interactively, don't do anything
+[[ $- != *i* ]] && return
+
+alias ls='ls --color=auto'
+alias grep='grep --color=auto'
+alias feh='feh -Z --scale-down'
+alias vim='nvim'
+
+PS1='\u@\h [\w] \$ '
+
+# coisas só desta máquina ou com segredos: ~/.bashrc.local, que não é versionado
+# shellcheck source=/dev/null
+[ -f ~/.bashrc.local ] && . ~/.bashrc.local

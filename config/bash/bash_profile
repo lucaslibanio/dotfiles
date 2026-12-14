@@ -1,0 +1,14 @@
+# ~/.bash_profile: shell de login (a TTY). Link: ~/.bash_profile -> ~/.source/config/bash/bash_profile
+
+# shellcheck source=/dev/null
+[ -f ~/.profile ] && . ~/.profile
+# shellcheck source=/dev/null
+[ -f ~/.bashrc ] && . ~/.bashrc
+
+# Só roda o startx se:
+# 1. Não houver um ambiente gráfico rodando ($DISPLAY vazio)
+# 2. Você estiver na TTY1
+# 3. Você NÃO estiver dentro de uma sessão do tmux
+if [[ -z "$DISPLAY" && "$XDG_VTNR" -eq 1 && -z "$TMUX" ]]; then
+    exec startx
+fi

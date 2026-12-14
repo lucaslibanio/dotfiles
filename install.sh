@@ -138,7 +138,7 @@ if (( pacotes )); then
 fi
 
 # ---------------------------------------------------------------- submódulos
-passo "Baixando os submódulos (dwm, dmenu, st, slock, dwmblocks)"
+passo "Baixando os submódulos (dwm, dmenu, st, slock, dwmblocks, nvim)"
 git -C "$DOT" submodule update --init --recursive
 
 # ---------------------------------------------------------------- ~/.source
@@ -169,9 +169,74 @@ link "$DOT/config/dunst/dunstrc"  "$HOME/.config/dunst/dunstrc"
 link "$DOT/config/Xresources"     "$HOME/.Xresources"
 link "$DOT/config/zathura/zathurarc" "$HOME/.config/zathura/zathurarc"
 link "$DOT/config/tmux/tmux.conf"  "$HOME/.config/tmux/tmux.conf"
-[ -f "$DOT/config/xinitrc" ]     && link "$DOT/config/xinitrc"     "$HOME/.xinitrc"
-[ -f "$DOT/config/xprofile" ]    && link "$DOT/config/xprofile"    "$HOME/.xprofile"
+link "$DOT/config/xinitrc"         "$HOME/.xinitrc"
+link "$DOT/config/xprofile"        "$HOME/.xprofile"
 mkdir -p "$HOME/Pictures/Screenshots"
+
+# shell (bash)
+link "$DOT/config/bash/profile"      "$HOME/.profile"
+link "$DOT/config/bash/bash_profile" "$HOME/.bash_profile"
+link "$DOT/config/bash/bashrc"       "$HOME/.bashrc"
+
+# git: nome, e-mail e o que for sensível ficam em ~/.gitconfig.local (não versionado)
+if [ ! -e "$HOME/.gitconfig.local" ]; then
+    if [ -f "$HOME/.gitconfig" ] && [ ! -L "$HOME/.gitconfig" ]; then
+        cp -p "$HOME/.gitconfig" "$HOME/.gitconfig.local"
+        echo "   copia   ~/.gitconfig -> ~/.gitconfig.local (nome e e-mail continuam valendo)"
+    else
+        cat > "$HOME/.gitconfig.local" <<'MODELO'
+# Git só desta máquina (não versionado; incluído pelo ~/.gitconfig). Preencha:
+#[user]
+#	name = Seu Nome
+#	email = voce@exemplo.com
+MODELO
+        aviso "Preencha nome e e-mail em ~/.gitconfig.local"
+    fi
+    chmod 600 "$HOME/.gitconfig.local"
+fi
+link "$DOT/config/git/gitconfig" "$HOME/.gitconfig"
+
+# Neovim (submódulo nvim/)
+link "$DOT/nvim" "$HOME/.config/nvim"
+
+# mpv: o que depende da máquina (o fone USB do audio-device) vai para o
+# local.conf, que não é versionado
+mpvdir="$HOME/.config/mpv"
+if [ ! -e "$mpvdir/local.conf" ]; then
+    mkdir -p "$mpvdir"
+    if [ -f "$mpvdir/mpv.conf" ] && [ ! -L "$mpvdir/mpv.conf" ]; then
+        grep '^audio-device=' "$mpvdir/mpv.conf" > "$mpvdir/local.conf" || true
+    else
+        : > "$mpvdir/local.conf"
+    fi
+fi
+link "$DOT/config/mpv/mpv.conf" "$mpvdir/mpv.conf"
+
+# aparência (GTK), agenda e LaTeX
+link "$DOT/config/gtk/gtk3-settings.ini" "$HOME/.config/gtk-3.0/settings.ini"
+link "$DOT/config/gtk/gtkrc-2.0"         "$HOME/.gtkrc-2.0"
+link "$DOT/config/calcurse/conf"         "$HOME/.config/calcurse/conf"
+link "$DOT/config/calcurse/keys"         "$HOME/.config/calcurse/keys"
+link "$DOT/config/latexmkrc"             "$HOME/.latexmk"
+
+# programas padrão (xdg-open). O mimeapps.list não é versionado: ele tem
+# nomes que só existem numa máquina (os userapp-Thunderbird-*.desktop).
+if command -v xdg-mime >/dev/null; then
+    passo "Programas padrão (xdg-mime)"
+    padrao() {
+        local app="$1"; shift
+        if [ -f "/usr/share/applications/$app" ] || [ -f "$HOME/.local/share/applications/$app" ]; then
+            xdg-mime default "$app" "$@"
+            echo "   padrão  $app"
+        fi
+    }
+    padrao librewolf.desktop        x-scheme-handler/http x-scheme-handler/https text/html
+    padrao pcmanfm.desktop          inode/directory
+    padrao org.pwmt.zathura-pdf-mupdf.desktop application/pdf application/epub+zip
+    padrao qimgv.desktop            image/png image/jpeg image/gif image/webp image/bmp image/svg+xml
+    padrao mpv.desktop              video/mp4 video/x-matroska video/webm audio/mpeg audio/flac audio/ogg
+    padrao org.neovim.nvim.desktop  text/plain
+fi
 
 # sem bipe do alto-falante interno (precisa de root; não é link, é cópia)
 if (( compilar )) && ! cmp -s "$DOT/config/modprobe/nobeep.conf" /etc/modprobe.d/nobeep.conf; then
@@ -180,11 +245,30 @@ if (( compilar )) && ! cmp -s "$DOT/config/modprobe/nobeep.conf" /etc/modprobe.d
     sudo rmmod pcspkr snd_pcsp 2>/dev/null || true
 fi
 
+# copia_root <origem no repositório> <destino fora da home>
+# Arquivos de sistema (precisam de root): cópia, não link. Só copia se mudou;
+# o que já existir no destino vira <nome>.bak-<data>.
+copia_root() {
+    local src="$1" dst="$2"
+    cmp -s "$src" "$dst" && return 0
+    passo "Instalando $dst"
+    [ -e "$dst" ] && sudo cp -p "$dst" "$dst.bak-$STAMP" && echo "   backup  $dst -> $dst.bak-$STAMP"
+    sudo install -Dm644 "$src" "$dst"
+}
+
+if (( compilar )); then
+    # teclado padrão do X: ABNT2, também para teclados conectados depois.
+    # Super+Alt+K alterna para US intl.
+    copia_root "$DOT/config/xorg/00-keyboard.conf" /etc/X11/xorg.conf.d/00-keyboard.conf
+    # vídeo AMD sem "rasgos" na tela (TearFree)
+    copia_root "$DOT/config/xorg/20-amdgpu.conf"   /etc/X11/xorg.conf.d/20-amdgpu.conf
+fi
+
 # ---------------------------------------------------------------- avisos
 case ":$PATH:" in
     *":$HOME/Scripts:"*) ;;
     *) aviso "$HOME/Scripts não está no PATH. O dwm chama controle.sh, dmenu_mount etc. por lá."
-       echo "    Adicione ao seu .xinitrc (antes do exec dwm):  export PATH=\"\$HOME/Scripts:\$PATH\"" ;;
+       echo "    Ele entra pelo ~/.profile e pelo ~/.xinitrc: saia e entre de novo na sessão." ;;
 esac
 grep -qi '^pt_BR.utf8$' < <(locale -a 2>/dev/null) ||
     aviso "Locale pt_BR.UTF-8 não gerado: a data na barra e no slock fica em inglês (veja /etc/locale.gen)."

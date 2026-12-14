@@ -1,0 +1,9 @@
+# ~/.gitconfig. Link: ~/.gitconfig -> ~/.source/config/git/gitconfig
+#
+# Nome, e-mail e qualquer coisa sensível (tokens, credenciais) ficam em
+# ~/.gitconfig.local, que NÃO é versionado. O install.sh cria esse arquivo:
+# copia o [user] do ~/.gitconfig antigo, ou deixa um modelo para preencher.
+# Configurações comuns às duas máquinas entram aqui, acima do [include].
+
+[include]
+	path = ~/.gitconfig.local

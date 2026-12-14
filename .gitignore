@@ -1,0 +1,46 @@
+# Nunca versionar chaves, tokens, senhas, históricos e caches.
+# (Os arquivos *.local ficam na home e guardam o que é só de uma máquina ou é
+# sensível: ~/.gitconfig.local, ~/.bashrc.local, ~/.profile.local...)
+
+# chaves e certificados
+id_rsa*
+id_ecdsa*
+id_ed25519*
+*.pem
+*.key
+*.p12
+*.pfx
+*.gpg
+*.asc
+*.kdbx
+known_hosts*
+authorized_keys
+
+# tokens, senhas e configs locais
+.env
+.env.*
+*.local
+*token*
+*secret*
+*credential*
+*password*
+*senha*
+hosts.yml
+.netrc
+.git-credentials
+
+# históricos
+*history*
+*_history
+.lesshst
+.viminfo
+.python_history
+
+# caches, temporários e backups do install.sh
+.cache/
+__pycache__/
+node_modules/
+*.swp
+*.tmp
+*~
+*.bak-*

@@ -39,8 +39,5 @@ controle.sh vol_limit	bring volume back to 100% if above (runs at login)
 controle.sh bright_up / bright_down	brightness with notification (media keys)
 st-urlhandler open / copy	links on screen in st (Alt+L / Alt+Y)
 
-# Older scripts
-duplicate_terminal.sh	new st in the current directory (st has Ctrl+Shift+Enter now)
-screenshot.sh / screenshot_flameshot.sh	older screenshot variants (maim / flameshot)
+# Other scripts
 mesa_config.sh	Wacom tablet mapping (runs at login)
-walupdate.sh	old name of "tema"

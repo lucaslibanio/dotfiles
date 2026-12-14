@@ -1,0 +1,8 @@
+# ~/.xprofile: lido pelo xinitrc antes do dwm. Link: ~/.xprofile -> ~/.source/config/xprofile
+
+# notificações (notify-send dos scripts e da barra)
+dunst &
+
+# teclado ABNT2. O padrão do X já é ABNT2 (/etc/X11/xorg.conf.d/00-keyboard.conf,
+# instalado pelo install.sh), isto só garante. Super+Alt+K alterna para US intl.
+setxkbmap -layout br -variant abnt2 &

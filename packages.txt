@@ -47,8 +47,8 @@ ttf-firacode-nerd ttf-ubuntu-font-family noto-fonts-emoji ttf-nerd-fonts-symbols
 noto-fonts noto-fonts-cjk noto-fonts-extra ttf-dejavu ttf-carlito otf-font-awesome
 aur: ttf-ms-fonts
 
-# sistema e manutenção
-openssh htop tree jq fastfetch man-db man-pages pacman-contrib reflector
+# sistema e manutenção (uv: Python, substitui pip/pipx)
+openssh htop tree jq fastfetch man-db man-pages pacman-contrib reflector uv
 
 # navegador (Super+W); saiu do AUR (librewolf-bin) e está no repositório extra
 librewolf

@@ -1,0 +1,22 @@
+# ~/.profile: variáveis de ambiente do login (lido pelo .bash_profile).
+# Link: ~/.profile -> ~/.source/config/bash/profile
+# O X (startx) herda tudo daqui, então os terminais do dwm também.
+
+# scripts do dotfiles e programas do usuário (uv, pipx...) no PATH
+case ":$PATH:" in *":$HOME/Scripts:"*) ;; *) PATH="$HOME/Scripts:$PATH" ;; esac
+case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) PATH="$HOME/.local/bin:$PATH" ;; esac
+export PATH
+
+export VISUAL=nvim
+export EDITOR="$VISUAL"
+
+# Quartus (FPGA): só se estiver instalado nesta máquina
+if [ -d "$HOME/intelFPGA_lite/20.1/quartus" ]; then
+    export QSYS_ROOTDIR="$HOME/intelFPGA_lite/20.1/quartus/sopc_builder/bin"
+    PATH="$PATH:$HOME/intelFPGA_lite/20.1/quartus/bin"
+fi
+
+# coisas só desta máquina ou com segredos (tokens etc.): ~/.profile.local,
+# que não é versionado
+# shellcheck source=/dev/null
+[ -f "$HOME/.profile.local" ] && . "$HOME/.profile.local"
