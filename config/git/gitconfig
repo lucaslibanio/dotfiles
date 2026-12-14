@@ -5,5 +5,9 @@
 # copia o [user] do ~/.gitconfig antigo, ou deixa um modelo para preencher.
 # Configurações comuns às duas máquinas entram aqui, acima do [include].
 
+# clone por https (sem chave), push por SSH (a chave de cada máquina)
+[url "git@github.com:"]
+	pushInsteadOf = https://github.com/
+
 [include]
 	path = ~/.gitconfig.local

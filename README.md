@@ -14,6 +14,9 @@ startx
 
 O clone precisa ir para `~/.source`: o dwmblocks procura os scripts dele lá.
 
+No PC de mesa, siga o [INSTALAR_DESKTOP.md](INSTALAR_DESKTOP.md) (BIOS, discos, HD
+compartilhado com o Windows, Syncthing e chave SSH).
+
 O mesmo repositório serve às duas máquinas. O `install.sh` descobre qual é pelo
 hostname (`ArchLenovo` → notebook, `ArchDeskLucas` → desktop, tabela `MAQUINAS`
 no começo do script); `--maquina notebook|desktop` força a escolha.
@@ -97,6 +100,7 @@ comm -23 <(pacman -Qqe | sort) <(sed 's/#.*//; s/^\s*aur://' packages*.txt | tr 
 | `config/syncthing/stignore` | modelo de `.stignore` (node_modules, target, .venv, .cache, *.tmp, .git…) | lido pelo `syncthing-ignorar` |
 | `config/xorg/20-amdgpu.conf` | vídeo AMD com TearFree (sem "rasgos" na imagem) | cópia em `/etc/X11/xorg.conf.d/` |
 | `cheats/` | colas de atalhos (uma por programa, em inglês) | lidas pelo `cheats` |
+| `INSTALAR_DESKTOP.md` | passo a passo do PC de mesa | |
 | `TUTORIAL.html` | atalhos e recursos de dmenu, st e slock | |
 | `my-dwm/MUDANCAS.html` | atalhos do dwm | |
 
