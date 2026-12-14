@@ -1,0 +1,40 @@
+# Aplicativos (nas duas máquinas): só instalados com ./install.sh --apps
+# Mesmo formato do packages.txt ("aur:" no começo da linha = AUR).
+# lib32-* e steam precisam do repositório [multilib] ligado em /etc/pacman.conf.
+
+# navegadores e e-mail
+firefox torbrowser-launcher thunderbird
+
+# documentos e leitura
+libreoffice-still calibre xournalpp pdfarranger pdfpc
+
+# imagem, vídeo e gravação
+mpv gimp krita inkscape obs-studio shotcut
+aur: qimgv-git
+
+# utilitários
+calcurse galculator termdown sshfs qbittorrent flatpak gnome-boxes
+aur: localsend-bin rustdesk-bin netbird-bin ventoy-bin dropbox
+
+# comunicação e música
+discord spotify-launcher
+aur: slack-desktop teams-for-linux claude-desktop-extra
+
+# jogos e filmes
+steam lib32-vulkan-radeon
+aur: stremio-linux-shell
+
+# áudio (PipeWire com JACK, REAPER e efeitos de guitarra)
+pipewire-jack qjackctl realtime-privileges reaper guitarix dragonfly-reverb sndio
+
+# desenvolvimento
+docker docker-buildx docker-compose go rustup npm
+python-matplotlib python-scipy python-mysql-connector jupyterlab
+jdk21-openjdk dotnet-sdk-10.0 github-cli graphviz bear ninja glad glfw openscad shellcheck
+aur: processing-bin digilent.waveforms
+
+# LaTeX (o .latexmk usa o xelatex)
+texlive-basic texlive-bibtexextra texlive-binextra texlive-fontsextra
+texlive-fontsrecommended texlive-langfrench texlive-langother texlive-langportuguese
+texlive-latex texlive-latexextra texlive-latexrecommended texlive-mathscience
+texlive-publishers texlive-xetex

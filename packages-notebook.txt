@@ -1,0 +1,11 @@
+# Só no notebook (Lenovo IdeaPad 3, hostname ArchLenovo).
+# Mesmo formato do packages.txt ("aur:" no começo da linha = AUR).
+
+# bateria: ícone na bandeja e economia de energia (conserv_mode.sh, tlp)
+cbatticon tlp
+
+# brilho da tela interna (controle.sh, bloco Bri: do dwmblocks)
+brightnessctl
+
+# bluetooth (o desktop não tem)
+bluez bluez-utils blueman bluetui

@@ -1,0 +1,7 @@
+# Só no PC de mesa (Ryzen 5 5600 + RX 9600 XT, hostname ArchDeskLucas).
+# Mesmo formato do packages.txt ("aur:" no começo da linha = AUR).
+# O microcode (amd-ucode) e o driver de vídeo (mesa, vulkan-radeon) são os
+# mesmos do notebook e ficam no packages.txt.
+
+# particionar o HD de 1 TB (metade NTFS, metade ext4): veja INSTALAR_DESKTOP.md
+gparted

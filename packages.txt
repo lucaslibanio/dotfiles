@@ -1,5 +1,10 @@
-# Pacotes do Arch usados por este ambiente (instalados pelo install.sh).
-# Uma lista por linha; linhas com # são ignoradas.
+# Pacotes comuns às duas máquinas (notebook e desktop), instalados pelo install.sh.
+# Vários por linha; linhas com # são ignoradas.
+# Linhas que começam com "aur:" são do AUR (instaladas com yay ou paru).
+# Os pacotes de cada máquina ficam em packages-notebook.txt e packages-desktop.txt.
+
+# processador e vídeo (as duas máquinas são AMD: Ryzen + Radeon)
+amd-ucode mesa vulkan-radeon xf86-video-amdgpu
 
 # compilar dwm, dmenu, st, slock e dwmblocks
 base-devel git
@@ -8,23 +13,45 @@ fontconfig freetype2 harfbuzz cairo imlib2
 
 # X
 xorg-server xorg-xinit xorg-xrandr xorg-xrdb xorg-setxkbmap xorg-xset xdotool xss-lock alsa-utils
-xcompmgr network-manager-applet cbatticon
-feh imagemagick
+xcompmgr feh imagemagick arandr slop
 
-# áudio, brilho e mídia (controle.sh, dwmblocks, slock)
-libpulse pavucontrol brightnessctl playerctl
-
-# notificações
+# áudio (PipeWire), mídia e notificações (controle.sh, dwmblocks, slock)
+pipewire pipewire-pulse pipewire-alsa wireplumber libpulse pavucontrol playerctl
 dunst libnotify
 
-# utilitários dos scripts
-xclip maim satty udisks2 cryptsetup clipmenu
+# rede
+networkmanager network-manager-applet nm-connection-editor
 
-# terminal
-tmux
+# utilitários dos scripts
+xclip maim satty udisks2 cryptsetup clipmenu xdg-utils xdg-desktop-portal
+
+# terminal e editor
+tmux neovim
+
+# arquivos: gerenciador (Super+E abre com xdg-open), celular por MTP, discos
+pcmanfm gvfs gvfs-mtp libmtp ntfs-3g exfatprogs dosfstools
+rsync wget zip unzip 7zip unrar
 
 # PDF
 zathura zathura-pdf-mupdf
 
+# mesa digitalizadora Wacom (mesa_config.sh)
+xf86-input-wacom
+aur: wacomtablet
+
+# aparência
+lxappearance qt5ct papirus-icon-theme xcursor-themes
+
 # fontes
 ttf-firacode-nerd ttf-ubuntu-font-family noto-fonts-emoji ttf-nerd-fonts-symbols ttf-nerd-fonts-symbols-mono
+noto-fonts noto-fonts-cjk noto-fonts-extra ttf-dejavu ttf-carlito otf-font-awesome
+aur: ttf-ms-fonts
+
+# sistema e manutenção
+openssh htop tree jq fastfetch man-db man-pages pacman-contrib reflector
+
+# navegador (Super+W); saiu do AUR (librewolf-bin) e está no repositório extra
+librewolf
+
+# cores a partir do papel de parede (comando "tema"); fork mantido do pywal
+aur: python-pywal16

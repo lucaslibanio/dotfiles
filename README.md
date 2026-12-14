@@ -14,16 +14,42 @@ startx
 
 O clone precisa ir para `~/.source`: o dwmblocks procura os scripts dele lá.
 
+O mesmo repositório serve às duas máquinas. O `install.sh` descobre qual é pelo
+hostname (`ArchLenovo` → notebook, `ArchDeskLucas` → desktop, tabela `MAQUINAS`
+no começo do script); `--maquina notebook|desktop` força a escolha.
+
 Opções do `install.sh`:
 
 | opção | o que faz |
 |---|---|
-| *(nenhuma)* | instala `packages.txt`, compila os 5 programas e cria os links |
-| `--extras` | também instala `packages-extras.txt` (yt-dlp, scrcpy, wacom, tlp…) |
+| *(nenhuma)* | instala `packages.txt` + a lista da máquina, compila os 5 programas e cria os links |
+| `--apps` | também instala `packages-apps.txt` (navegadores, office, LaTeX, docker, steam, áudio…) |
+| `--extras` | também instala `packages-extras.txt` (yt-dlp, scrcpy…) |
+| `--maquina notebook\|desktop` | ignora o hostname e usa essa máquina |
 | `--sem-pacotes` | não usa o pacman |
 | `--so-links` | só cria os links (útil no computador atual) |
 
 Nenhum arquivo é apagado: o que já existir no lugar de um link vira `<nome>.bak-<data>`.
+
+### Listas de pacotes
+
+| arquivo | quando entra |
+|---|---|
+| `packages.txt` | sempre, nas duas máquinas (inclui `amd-ucode` e o vídeo AMD: as duas são Ryzen + Radeon) |
+| `packages-notebook.txt` | só no notebook: bateria (`cbatticon`, `tlp`), brilho, bluetooth |
+| `packages-desktop.txt` | só no PC de mesa: `gparted` (para o HD) |
+| `packages-apps.txt` | com `--apps` |
+| `packages-extras.txt` | com `--extras` |
+
+Vários pacotes por linha; `#` é comentário. Uma linha que começa com `aur:` lista
+pacotes do AUR, instalados com `yay` ou `paru` (sem eles, o script só avisa).
+`steam` e `lib32-*` precisam do `[multilib]` ligado em `/etc/pacman.conf`.
+
+Para ver o que está instalado e não está em lista nenhuma:
+
+```sh
+comm -23 <(pacman -Qqe | sort) <(sed 's/#.*//; s/^\s*aur://' packages*.txt | tr -s ' ' '\n' | sort -u)
+```
 
 ## O que tem aqui
 
