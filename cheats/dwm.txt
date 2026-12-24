@@ -17,6 +17,7 @@ Super+Shift+E	emoji and symbol picker (copies)
 Super+Shift+D	displays: extend, mirror, single
 Super+Shift+M	mount / unmount USB drives
 Super+Shift+T	toggle pywal <-> default theme (colors and wallpaper)
+Super+Shift+B	Bluetooth: pair / connect devices (blueman)
 Super+Alt+K	keyboard layout: ABNT2 <-> US international
 Super+Shift+Q	power menu: lock, suspend, quit, reboot, shut down
 
@@ -77,6 +78,7 @@ Super+middle click	toggle floating
 scroll on the layout symbol	change layout
 click or scroll on a status block	block action (volume, battery, date...)
 click on Kbd: in the bar	switch keyboard layout
+click on BT: in the bar	left: Bluetooth manager / right: turn Bluetooth on/off
 
 # System
 Super+F5	reload Xresources colors

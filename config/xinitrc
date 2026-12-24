@@ -33,6 +33,10 @@ GTK_THEME=Adwaita:dark nm-applet &
 for bat in /sys/class/power_supply/BAT*; do
     [ -d "$bat" ] && { GTK_THEME=Adwaita:dark cbatticon -i symbolic & break; }
 done
+# ícone do Bluetooth só onde há adaptador (o PC de mesa não tem)
+for hci in /sys/class/bluetooth/hci*; do
+    [ -e "$hci" ] && { GTK_THEME=Adwaita:dark blueman-applet & break; }
+done
 xcompmgr &                                   # compositor: transparência do st
 dwmblocks &
 # histórico da área de transferência (Super+V). Só o Ctrl+C (não a seleção do
